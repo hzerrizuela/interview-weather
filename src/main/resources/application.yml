@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: "interview-weather"
+
+open-weather-map:
+  api:
+    url: https://api.openweathermap.org/data/2.5/weather
+    key: fccaee3a6b63c49ed492bb6b053639e0
+  country: JP
+  supported-cities:
+    - Tokyo
+    - Osaka
+    - Kyoto
+    - Yokohama
+    - Nagoya
+    - Sapporo
+    - Fukuoka
+    - Kobe
+    - Kawasaki
+    - Saitama
+
+cors:
+  allowed-origins:
+    - http://localhost:8080
+  allowed-methods:
+    - GET
+    - POST
+    - PUT
+    - PATCH
+    - DELETE
+    - OPTIONS
+    - HEAD
+  allowed-headers:
+    - "*"
+  allow-credentials: true
+
+springdoc:
+  api-docs:
+    path: '/api-docs'
+    enabled: true
+  swagger-ui:
+    path: '/swagger-ui'
+    enabled: true
+
+jwt:
+  #  Token validity (e.g. 1 day)
+  expiration-time: 86400000
+  #  Following key would be in AWS Secrets Manager
+  secret-key: your-256-bit-secret-your-256-bit-secret
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
