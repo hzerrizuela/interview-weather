@@ -1,4 +1,6 @@
 # Run the application
+This is a Java 21 application.
+
 To run the application execute: 
 `mvn spring-boot:run`
 
